@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/stock_details_browse"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/ll_bTitle"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@color/ground_red"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tv_bTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="股票详情"
+            android:textSize="40dp"
+            android:textColor="@color/white"
+            android:gravity="center_horizontal"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_bStockName"
+        android:layout_width="match_parent"
+        android:layout_height="35dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/tv_bStockName"
+            android:layout_width="180dp"
+            android:layout_height="wrap_content"
+            android:text="股票名称:"
+            android:textSize="18dp"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"/>
+
+        <Space
+            android:layout_width="15dp"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            android:id="@+id/tv_bTotalProfit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="总盈利:"
+            android:textSize="18dp"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"/>
+
+    </LinearLayout>
+
+    <!--    账户1详情-->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/red"/>
+
+    <LinearLayout
+        android:id="@+id/ll_bAccountDetails11"
+        android:layout_width="match_parent"
+        android:layout_height="35dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        >
+        <TextView
+            android:id="@+id/tv_bAccountDetails1"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:text="账户1详情:"
+            android:textSize="20dp"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"/>
+
+        <View
+            android:id="@+id/bdivider1"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"
+            android:background="?android:attr/listDivider" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_bAccountDetails12"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        >
+        <TextView
+            android:id="@+id/tv_bStockCount1"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:text="持股数:"
+            android:textSize="20dp"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"/>
+
+        <Space
+            android:layout_width="20dp"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            android:id="@+id/tv_bCurrentCost1"
+            android:layout_width="180dp"
+            android:layout_height="wrap_content"
+            android:text="当前成本:"
+            android:textSize="20dp"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_bAccountDetails21"
+        android:layout_width="match_parent"
+        android:layout_height="35dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        >
+        <TextView
+            android:id="@+id/tv_bAccountDetails2"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:text="账户2详情:"
+            android:textSize="20dp"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"/>
+
+        <View
+            android:id="@+id/bdivider2"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_weight="1"
+            android:background="?android:attr/listDivider" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_bAccountDetails22"
+        android:layout_width="match_parent"
+        android:layout_height="35dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        >
+        <TextView
+            android:id="@+id/tv_bStockCount2"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:text="持股数:"
+            android:textSize="20dp"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"/>
+
+        <Space
+            android:layout_width="20dp"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            android:id="@+id/tv_bCurrentCost2"
+            android:layout_width="180dp"
+            android:layout_height="wrap_content"
+            android:text="当前成本:"
+            android:textSize="20dp"
+            android:textColor="@color/black"
+            android:gravity="center_vertical"/>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/red"/>
+
+    <TextView
+        android:id="@+id/tv_bHistoryInfo"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:textSize="20dp"
+        android:textColor="@color/black"
+        android:gravity="top"
+        android:inputType="textMultiLine"/>
+
+
+</LinearLayout>

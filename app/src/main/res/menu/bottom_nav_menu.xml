@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	<item
+		android:id="@+id/menu_item_question"
+		android:icon="@drawable/ic_question"
+		android:title="问题解决"
+    />
+	<item
+		android:id="@+id/menu_item_important_info"
+		android:icon="@drawable/ic_question"
+		android:title="账号信息"
+		/>
+	<item
+        android:id="@+id/menu_item_stock"
+		android:icon="@drawable/ic_stock"
+        android:title="股票"
+    />
+</menu>

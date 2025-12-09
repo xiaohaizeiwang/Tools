@@ -1,0 +1,103 @@
+package CustomClass;
+import android.accounts.AccountManager;
+import android.app.Activity;
+import android.content.Context;
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.os.CancellationSignal;
+import android.widget.Toast;
+import androidx.core.content.ContextCompat;
+import java.util.concurrent.Executor;
+
+import Fragment.InfoRecordFragment;
+import Utils.Verify;
+
+public class FingerPrintUtil {
+    public static void checkFingerprint(Activity activity, InfoRecordFragment frg) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            // 获取主线程Executor
+            Executor executor = ContextCompat.getMainExecutor(activity);
+            // 构建BiometricPrompt
+            BiometricPrompt biometricPrompt = new BiometricPrompt.Builder(activity)
+                    .setTitle("指纹验证")
+                    .setDescription("请验证指纹")
+                    .setNegativeButton("取消", executor, (dialog, which) -> {
+                        Toast.makeText(activity, "取消验证", Toast.LENGTH_SHORT).show();
+                    })
+                    .build();
+            // 指纹识别回调
+            BiometricPrompt.AuthenticationCallback authenticationCallback = new BiometricPrompt.AuthenticationCallback() {
+                @Override
+                public void onAuthenticationError(int errorCode, CharSequence errString) {
+                    super.onAuthenticationError(errorCode, errString);
+                    Toast.makeText(activity, "认证错误：" + errString, Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onAuthenticationFailed() {
+                    super.onAuthenticationFailed();
+                    Toast.makeText(activity, "认证失败", Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
+                    super.onAuthenticationSucceeded(result);
+                    frg.m_bSignIn=true;
+                    frg.flushView();
+                    Toast.makeText(activity, "认证成功", Toast.LENGTH_SHORT).show();
+                    // 在此处添加认证成功后的操作，如跳转到主界面等
+                }
+            };
+            // 开始验证指纹
+            CancellationSignal cancellationSignal = new CancellationSignal();
+            biometricPrompt.authenticate(cancellationSignal, executor, authenticationCallback);
+        } else {
+            Toast.makeText(activity, "系统版本不支持", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static void checkFingerprintGeneral(Activity activity, Verify verify) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            // 获取主线程Executor
+            Executor executor = ContextCompat.getMainExecutor(activity);
+            // 构建BiometricPrompt
+            BiometricPrompt biometricPrompt = new BiometricPrompt.Builder(activity)
+                    .setTitle("指纹验证")
+                    .setDescription("请验证指纹")
+                    .setNegativeButton("取消", executor, (dialog, which) -> {
+                        Toast.makeText(activity, "取消验证", Toast.LENGTH_SHORT).show();
+                    })
+                    .build();
+            // 指纹识别回调
+            BiometricPrompt.AuthenticationCallback authenticationCallback = new BiometricPrompt.AuthenticationCallback() {
+                @Override
+                public void onAuthenticationError(int errorCode, CharSequence errString) {
+                    super.onAuthenticationError(errorCode, errString);
+                    Toast.makeText(activity, "认证错误：" + errString, Toast.LENGTH_SHORT).show();
+
+                }
+
+                @Override
+                public void onAuthenticationFailed() {
+                    super.onAuthenticationFailed();
+                    Toast.makeText(activity, "认证失败", Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
+                    super.onAuthenticationSucceeded(result);
+                    verify.bLogin=true;
+                    Toast.makeText(activity, "认证成功", Toast.LENGTH_SHORT).show();
+                    // 在此处添加认证成功后的操作，如跳转到主界面等
+                }
+            };
+            // 开始验证指纹
+            CancellationSignal cancellationSignal = new CancellationSignal();
+            biometricPrompt.authenticate(cancellationSignal, executor, authenticationCallback);
+
+        } else {
+            Toast.makeText(activity, "系统版本不支持", Toast.LENGTH_SHORT).show();
+        }
+    }
+}
+

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/info_browse"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/ll_ibTitle"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@color/ground_red"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tv_ibTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="查看"
+            android:textSize="40dp"
+            android:textColor="@color/white"
+            android:gravity="center_horizontal"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_ibTitle1"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_ibTitle1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="标题:"
+            android:textSize="20dp"
+            android:gravity="top"/>
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/red"/>
+    <TextView
+        android:id="@+id/tv_ibContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:textSize="20dp"
+        android:gravity="top"
+        android:inputType="textMultiLine"/>
+
+</LinearLayout>

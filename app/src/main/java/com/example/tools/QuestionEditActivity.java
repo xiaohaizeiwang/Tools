@@ -2,8 +2,11 @@ package com.example.tools;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,6 +21,7 @@ import database.QuestionDBHepler;
 public class QuestionEditActivity extends AppCompatActivity implements View.OnClickListener{
     private EditText te_Title;
     private EditText te_Content;
+    private Spinner  sr_TypeId;
     private QuestionDBHepler mHelper;
 
     private QuestionInfo m_OriQstInfo;
@@ -38,6 +42,32 @@ public class QuestionEditActivity extends AppCompatActivity implements View.OnCl
 
         Button btn_Submit=findViewById(R.id.btn_qAdd);
         btn_Submit.setOnClickListener(this);
+
+        // 获取控件
+        sr_TypeId= findViewById(R.id.sr_qType);
+        // 数据源
+        String[] menuItems = {"日常", "研发"};
+        // 创建适配器（ArrayAdapter 适用于简单文本列表）
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, // 下拉项布局
+                menuItems);
+        // 设置下拉列表的选项布局
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        // 绑定适配器
+        sr_TypeId.setAdapter(adapter);
+        // 设置选中监听
+        sr_TypeId.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                // 处理选中逻辑，position 为选中项索引
+                String selected = menuItems[position];
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
     }
 
     protected void onStart()
@@ -59,10 +89,12 @@ public class QuestionEditActivity extends AppCompatActivity implements View.OnCl
 
                 te_Title.setText(m_OriQstInfo.m_Title);
                 te_Content.setText(m_OriQstInfo.m_Content);
+                sr_TypeId.setSelection(m_OriQstInfo.m_TypeId);
             }
             else {
                 te_Title.setText("");
                 te_Content.setText("");
+                sr_TypeId.setSelection(0);
             }
         }
     }
@@ -96,7 +128,7 @@ public class QuestionEditActivity extends AppCompatActivity implements View.OnCl
             return qstInfo;
         }
         qstInfo.m_Content = strValue;
-
+        qstInfo.m_TypeId=sr_TypeId.getSelectedItemPosition();
         return qstInfo;
     }
 

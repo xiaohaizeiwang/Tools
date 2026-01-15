@@ -97,6 +97,7 @@ public class QuestionDBHepler  extends SQLiteOpenHelper {
                 "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
                 " Title VARCHAR NOT NULL," +
                 " Content VARCHAR NOT NULL," +
+                " TypeId INTEGER  NOT NULL,"+
                 " NumOfViews LONG NOT NULL,"+
                 " CreateTime VARCHAR NOT NULL);";
         sqLiteDatabase.execSQL(sql);
@@ -123,6 +124,7 @@ public class QuestionDBHepler  extends SQLiteOpenHelper {
         ContentValues values = new ContentValues();
         values.put("Title", qstInfo.m_Title);
         values.put("Content", qstInfo.m_Content);
+        values.put("TypeId", qstInfo.m_TypeId);
         values.put("NumOfViews", qstInfo.m_NumOfViews);
         SimpleDateFormat sdf=new SimpleDateFormat("yyyy-MM-dd-hh-mm-ss");
         String formattedDate=sdf.format(new Date());
@@ -150,6 +152,7 @@ public class QuestionDBHepler  extends SQLiteOpenHelper {
         ContentValues values = new ContentValues();
         values.put("Title", qstInfo.m_Title);
         values.put("Content", qstInfo.m_Content);
+        values.put("TypeId", qstInfo.m_TypeId);
         values.put("NumOfViews", qstInfo.m_NumOfViews);
 
         return mWDB.update(TABLE_NAME, values, "id=?", new String[]{String.valueOf(qstInfo.m_Id)});
@@ -168,8 +171,37 @@ public class QuestionDBHepler  extends SQLiteOpenHelper {
                 qstInfo.m_Id=cursor.getInt(0);
                 qstInfo.m_Title = cursor.getString(1);
                 qstInfo.m_Content = cursor.getString(2);
-                qstInfo.m_NumOfViews = cursor.getInt(3);
-                qstInfo.m_CreateTime = cursor.getString(4);
+                qstInfo.m_TypeId = cursor.getInt(3);
+                qstInfo.m_NumOfViews = cursor.getInt(4);
+                qstInfo.m_CreateTime = cursor.getString(5);
+                list.add(qstInfo);
+            }
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+
+        };
+
+
+        return list;
+    }
+
+    public List<QuestionInfo> queryByTypeId(int nTypeId) {
+        List<QuestionInfo> list = new ArrayList<>();
+        // 执行记录查询动作，该语句返回结果集的游标
+        try
+        {
+            Cursor cursor = mRDB.query(TABLE_NAME, null, "TypeId=?", new String[]{String.valueOf(nTypeId)}, null, null, "NumOfViews DESC");
+            // 循环取出游标指向的每条记录
+            while (cursor.moveToNext()) {
+                QuestionInfo qstInfo = new QuestionInfo();
+
+                qstInfo.m_Id=cursor.getInt(0);
+                qstInfo.m_Title = cursor.getString(1);
+                qstInfo.m_Content = cursor.getString(2);
+                qstInfo.m_TypeId = cursor.getInt(3);
+                qstInfo.m_NumOfViews = cursor.getInt(4);
+                qstInfo.m_CreateTime = cursor.getString(5);
                 list.add(qstInfo);
             }
         }
@@ -192,8 +224,9 @@ public class QuestionDBHepler  extends SQLiteOpenHelper {
             qstInfo.m_Id=cursor.getInt(0);
             qstInfo.m_Title = cursor.getString(1);
             qstInfo.m_Content = cursor.getString(2);
-            qstInfo.m_NumOfViews = cursor.getInt(3);
-            qstInfo.m_CreateTime = cursor.getString(4);
+            qstInfo.m_TypeId = cursor.getInt(3);
+            qstInfo.m_NumOfViews = cursor.getInt(4);
+            qstInfo.m_CreateTime = cursor.getString(5);
         }
         return qstInfo;
     }

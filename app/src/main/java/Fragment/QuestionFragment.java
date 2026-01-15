@@ -16,8 +16,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 
 import com.example.tools.QuestionEditActivity;
 import com.example.tools.R;
@@ -27,8 +30,6 @@ import java.util.List;
 
 import CustomClass.QuestionInfo;
 import CustomClass.QuestionInfoAdapter;
-import CustomClass.StockInfo;
-import CustomClass.StockInfoAdapter;
 import database.QuestionDBHepler;
 
 /**
@@ -40,6 +41,7 @@ public class QuestionFragment extends Fragment {
 
     private QuestionDBHepler mHelper;
     private EditText m_teKeywords;
+    private Spinner  sr_TypeId;
     private RecyclerView m_rvQstInfoView;
     public boolean               m_bNeedFlush;
 
@@ -118,8 +120,35 @@ public class QuestionFragment extends Fragment {
             }
         });
 
+        // 获取控件
+        sr_TypeId= view.findViewById(R.id.sr_qstType);
+        // 数据源
+        String[] menuItems = {"日常", "研发"};
+        // 创建适配器（ArrayAdapter 适用于简单文本列表）
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(getActivity(),
+                android.R.layout.simple_spinner_item, // 下拉项布局
+                menuItems);
+        // 设置下拉列表的选项布局
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        // 绑定适配器
+        sr_TypeId.setAdapter(adapter);
+        // 设置选中监听
+        sr_TypeId.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                // 处理选中逻辑，position 为选中项索引
+                m_QstList = mHelper.queryByTypeId(position);
+                flushView(m_QstList);
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+        sr_TypeId.setSelection(0);
+
         mHelper = QuestionDBHepler.getInstance(getContext());
-        m_QstList = mHelper.queryAll();
+        m_QstList = mHelper.queryByTypeId(0);
         flushView(m_QstList);
     }
 
@@ -143,7 +172,7 @@ public class QuestionFragment extends Fragment {
 
         if(m_bNeedFlush==true)
         {
-            m_QstList = mHelper.queryAll();
+            m_QstList = mHelper.queryByTypeId(0);
             flushView(m_QstList);
             m_bNeedFlush=false;
         }

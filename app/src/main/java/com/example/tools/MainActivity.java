@@ -120,82 +120,20 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         int itemId=item.getItemId();
 
-            try {
-                if(itemId==R.id.act_export || itemId==R.id.act_import)
-                {
-                    Verify verify=new Verify();
-                    FingerPrintUtil.checkFingerprintGeneral(this,verify);
-                    if(verify.bLogin==false)return false;
-                }
-                if(itemId==R.id.act_export)
-                {
-                    if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.R)
-                    {
-                        if(!Environment.isExternalStorageManager())
-                        {
-                            Intent intent=new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
-                            startActivity(intent);
-                            return false;
-                        }
-                        File file = getApplicationContext().getDatabasePath("Custom.db");
-
-                        Path pSrcPath=Paths.get(file.getAbsolutePath());
-                        Path pDstPath=Paths.get("/sdcard/Custom.db");
-                        Files.copy(pSrcPath, pDstPath, StandardCopyOption.REPLACE_EXISTING);
-                    }
-                    else
-                    {
-                        File file = getApplicationContext().getDatabasePath("Custom.db");
-
-                        Path pSrcPath=Paths.get(file.getAbsolutePath());
-                        Path pDstPath=Paths.get("/sdcard/Custom.db");
-                        Files.copy(pSrcPath, pDstPath, StandardCopyOption.REPLACE_EXISTING);
-                    }
-
-                    ToastUtil.show(this, "导出成功!");
-                    return true;
-                }
-                else if(itemId==R.id.act_import)
-                {
-                    if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.R)
-                    {
-                        if(!Environment.isExternalStorageManager())
-                        {
-                            Intent intent=new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
-                            startActivity(intent);
-                            return false;
-                        }
-                        File file = getApplicationContext().getDatabasePath("Custom.db");
-
-                        Path pSrcPath=Paths.get("/sdcard/Custom.db");
-                        Path pDstPath=Paths.get(file.getAbsolutePath());
-                        Files.copy(pSrcPath, pDstPath, StandardCopyOption.REPLACE_EXISTING);
-
-                    }
-                    else
-                    {
-                        File file = getApplicationContext().getDatabasePath("Custom.db");
-
-                        Path pSrcPath=Paths.get("/sdcard/Custom.db");
-                        Path pDstPath=Paths.get(file.getAbsolutePath());
-                        Files.copy(pSrcPath, pDstPath, StandardCopyOption.REPLACE_EXISTING);
-
-                    }
-
-                    ToastUtil.show(this, "导入成功!");
-                    return true;
-                }
-                else
-                {
-                    return super.onOptionsItemSelected(item);
-                }
-
-
-            } catch (Exception e) {
-                ToastUtil.show(this, e.getMessage());
-            }
-
-        return true;
+        if(itemId==R.id.act_export)
+        {
+            FingerPrintUtil.checkFingerprintIO(this,0);
+            return true;
+        }
+        else if(itemId==R.id.act_import)
+        {
+            FingerPrintUtil.checkFingerprintIO(this,1);
+            return true;
+        }
+        else
+        {
+            return super.onOptionsItemSelected(item);
+        }
     }
 
     private void setupViewPager() {

@@ -95,6 +95,7 @@ public class StockNameDBHepler extends SQLiteOpenHelper {
                 "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
                 " Title VARCHAR NOT NULL," +
                 " Content VARCHAR NOT NULL," +
+                " TypeId INTEGER  NOT NULL,"+
                 " NumOfViews LONG NOT NULL,"+
                 " CreateTime VARCHAR NOT NULL);";
         sqLiteDatabase.execSQL(sql);
